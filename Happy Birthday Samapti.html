@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Happy Birthday, Dearest Samapti ✨</title>
+
+  <!-- Google Fonts: Dancing Script, Playfair Display, and Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS for responsive layout & utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-blush: #FFF0F5;
+      --bg-mist: #FFE4E1;
+      --bg-white: #FFFFFF;
+      --rose-deep: #C2185B;
+      --rose-soft: #F48FB1;
+      --rose-gold: #D49A89;
+      --ink-dark: #4A2C36;
+      --ink-muted: #7A5461;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-dark);
+      background: linear-gradient(145deg, #FFF0F5 0%, #FFE4E1 48%, #FFFFFF 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-serif-elegant {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Ambient floating floral particles layer */
+    #floral-ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .floating-blossom {
+      position: absolute;
+      top: -60px;
+      opacity: 0.78;
+      will-change: transform, opacity;
+      animation: driftDown linear infinite;
+    }
+
+    @keyframes driftDown {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.85;
+      }
+      50% {
+        transform: translate3d(var(--sway-x, 35px), 50vh, 0) rotate(180deg) scale(1);
+      }
+      88% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translate3d(calc(var(--sway-x, 35px) * -0.7), 112vh, 0) rotate(360deg) scale(0.92);
+        opacity: 0;
+      }
+    }
+
+    /* Celebration canvas overlay */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Gentle pulse prompt */
+    @keyframes softPulse {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.92;
+      }
+      50% {
+        transform: translateY(-4px) scale(1.03);
+        opacity: 1;
+      }
+    }
+
+    .animate-soft-pulse {
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    /* 3D Envelope Architecture */
+    .envelope-stage {
+      perspective: 1400px;
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.6;
+      background: linear-gradient(165deg, #FFE8EE 0%, #FAD2DF 100%);
+      border-radius: 18px;
+      box-shadow:
+        0 20px 45px -12px rgba(194, 24, 91, 0.22),
+        0 6px 18px rgba(212, 154, 137, 0.18),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      transform-style: preserve-3d;
+      user-select: none;
+    }
+
+    .envelope-box:hover:not(.is-open) {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow:
+        0 26px 52px -12px rgba(194, 24, 91, 0.28),
+        0 10px 24px rgba(212, 154, 137, 0.24);
+    }
+
+    /* Inner envelope pocket lining */
+    .envelope-inner-lining {
+      position: absolute;
+      inset: 4px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top, #FFF7F9 0%, #F8C8D8 100%);
+      z-index: 1;
+    }
+
+    /* Envelope side and bottom folds using SVG for razor-sharp responsive geometry */
+    .envelope-pocket-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    /* Top hinged flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      z-index: 6;
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.2s linear 0.35s;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(145, 45, 80, 0.14));
+    }
+
+    .envelope-box.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax seal & bouquet ornament attached to envelope front */
+    .envelope-ornament {
+      position: absolute;
+      top: 46%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 7;
+      width: 58%;
+      max-width: 245px;
+      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .envelope-box.is-open .envelope-ornament {
+      opacity: 0;
+      transform: translate(-50%, -35%) scale(0.82);
+    }
+
+    /* Letter Card Reveal Container */
+    .letter-reveal-wrapper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-24px) scale(0.96);
+      transition:
+        max-height 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.8s ease 0.25s,
+        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+    }
+
+    .letter-reveal-wrapper.is-visible {
+      max-height: 2200px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .letter-paper {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF9FB 55%, #FFF2F6 100%);
+      border: 1.5px solid rgba(244, 143, 177, 0.48);
+      box-shadow:
+        0 24px 60px -15px rgba(194, 24, 91, 0.16),
+        0 4px 16px rgba(212, 154, 137, 0.12),
+        inset 0 0 0 6px rgba(255, 240, 245, 0.75);
+      position: relative;
+    }
+
+    /* Candle Flame Flicker & Blow-out Animations */
+    .candle-flame-group {
+      transform-origin: center bottom;
+      animation: flameFlicker 1.35s ease-in-out infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle-flame-group:nth-child(2) {
+      animation-delay: 0.25s;
+      animation-duration: 1.15s;
+    }
+
+    .candle-flame-group:nth-child(3) {
+      animation-delay: 0.55s;
+      animation-duration: 1.45s;
+    }
+
+    .candle-flame-group:nth-child(4) {
+      animation-delay: 0.15s;
+      animation-duration: 1.25s;
+    }
+
+    @keyframes flameFlicker {
+      0% {
+        transform: scale(1) rotate(-2deg);
+      }
+      35% {
+        transform: scale(1.06, 0.96) rotate(1.5deg);
+      }
+      70% {
+        transform: scale(0.95, 1.07) rotate(-1deg);
+      }
+      100% {
+        transform: scale(1.03, 0.98) rotate(2deg);
+      }
+    }
+
+    .candle-blown .candle-flame-group {
+      opacity: 0;
+      transform: scale(0.1) translateY(-10px);
+      animation: none;
+    }
+
+    /* Rising Smoke Puff */
+    .smoke-puff {
+      opacity: 0;
+      transform-origin: center bottom;
+    }
+
+    .candle-blown .smoke-puff {
+      animation: smokeRise 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .candle-blown .smoke-puff-2 {
+      animation-delay: 0.18s;
+    }
+
+    @keyframes smokeRise {
+      0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.4) rotate(0deg);
+      }
+      20% {
+        opacity: 0.78;
+      }
+      60% {
+        opacity: 0.45;
+        transform: translateY(-28px) translateX(7px) scale(1.15) rotate(12deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-58px) translateX(-6px) scale(1.65) rotate(-10deg);
+      }
+    }
+
+    /* Cake hover & tactile bounce */
+    .cake-interactive-zone {
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+
+    .cake-interactive-zone:hover {
+      transform: scale(1.02);
+    }
+
+    .cake-interactive-zone:active {
+      transform: scale(0.98);
+    }
+
+    /* Pop-in Celebratory Banner */
+    .celebration-banner {
+      opacity: 0;
+      transform: scale(0.65) translateY(16px);
+      pointer-events: none;
+      transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .celebration-banner.is-shown {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    @keyframes shimmerGlow {
+      0%, 100% {
+        text-shadow: 0 4px 18px rgba(194, 24, 91, 0.25), 0 0 2px rgba(255, 255, 255, 0.9);
+      }
+      50% {
+        text-shadow: 0 6px 26px rgba(236, 64, 122, 0.48), 0 0 12px rgba(255, 224, 235, 0.95);
+      }
+    }
+
+    .banner-shimmer {
+      animation: shimmerGlow 2.6s ease-in-out infinite;
+    }
+
+    /* Section 2 Smooth Reveal */
+    .cake-section-reveal {
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-pink-900">
+
+  <!-- Ambient Floating Cherry Blossoms, Roses & Petals -->
+  <div id="floral-ambient-layer" aria-hidden="true"></div>
+
+  <!-- Full-Screen Confetti & Petal Celebration Canvas -->
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Audio & Replay Controls (Top-Right Corner) -->
+  <div id="audio-controls" class="fixed top-4 right-4 z-40 flex items-center gap-2">
+    <button
+      id="btn-replay-music"
+      type="button"
+      title="Replay Birthday Melody"
+      class="hidden items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/85 backdrop-blur-md border border-pink-200 shadow-md text-xs sm:text-sm font-medium text-pink-800 hover:bg-pink-50 active:scale-95 transition-all"
+    >
+      <svg class="w-4 h-4 text-pink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+      </svg>
+      <span>Replay Song</span>
+    </button>
+
+    <button
+      id="btn-toggle-mute"
+      type="button"
+      aria-label="Toggle Sound"
+      title="Mute or Unmute Melody"
+      class="flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/85 backdrop-blur-md border border-pink-200 shadow-md text-pink-700 hover:bg-pink-50 active:scale-95 transition-all"
+    >
+      <!-- Speaker Unmuted Icon -->
+      <svg id="icon-sound-on" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#FCE4EC" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+      <!-- Speaker Muted Icon -->
+      <svg id="icon-sound-off" class="w-5 h-5 hidden text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Main Content Wrapper -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-24 flex flex-col items-center">
+
+    <!-- Romantic Header -->
+    <header class="text-center mb-8 sm:mb-10">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-sm border border-pink-200/80 shadow-sm mb-3">
+        <span class="text-pink-500 text-sm">✿</span>
+        <span class="text-xs sm:text-sm font-medium tracking-widest uppercase text-pink-700">A Special Day For Someone Extraordinary</span>
+        <span class="text-pink-500 text-sm">✿</span>
+      </div>
+      <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-pink-800 drop-shadow-sm leading-tight">
+        For You, Samapti
+      </h1>
+      <p class="font-serif-elegant italic text-sm sm:text-base text-pink-900/75 mt-1">
+        Every petal in bloom today celebrates your light
+      </p>
+    </header>
+
+    <!-- =========================================================
+         SECTION 1: INTERACTIVE FLOWER BOUQUET ENVELOPE & LETTER
+         ========================================================= -->
+    <section id="envelope-section" class="w-full flex flex-col items-center mb-12 sm:mb-16">
+
+      <!-- Interactive Envelope -->
+      <div class="envelope-stage">
+        <div
+          id="envelope-trigger"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-label="Tap to open your letter, Samapti"
+          class="envelope-box"
+        >
+          <!-- Inner soft pink lining -->
+          <div class="envelope-inner-lining"></div>
+
+          <!-- Decorative mini preview card peeking inside -->
+          <div class="absolute inset-x-6 top-5 bottom-4 rounded-xl bg-white/95 border border-pink-100 shadow-inner z-[2] flex flex-col items-center justify-start pt-4">
+            <span class="font-script text-xl sm:text-2xl text-pink-700">Dearest Samapti...</span>
+            <div class="w-24 h-0.5 bg-pink-200 rounded-full mt-1"></div>
+          </div>
+
+          <!-- Envelope Front Pocket (Left, Right & Bottom Flaps) -->
+          <svg class="envelope-pocket-svg" viewBox="0 0 400 265" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="pocketLeft" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FAD2E0" />
+                <stop offset="100%" stop-color="#F5B7CC" />
+              </linearGradient>
+              <linearGradient id="pocketRight" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FAD2E0" />
+                <stop offset="100%" stop-color="#F3B0C7" />
+              </linearGradient>
+              <linearGradient id="pocketBottom" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FCE1EA" />
+                <stop offset="100%" stop-color="#F7C1D4" />
+              </linearGradient>
+            </defs>
+            <!-- Left flap -->
+            <polygon points="0,0 205,138 0,265" fill="url(#pocketLeft)" />
+            <!-- Right flap -->
+            <polygon points="400,0 195,138 400,265" fill="url(#pocketRight)" />
+            <!-- Bottom flap -->
+            <polygon points="0,265 200,124 400,265" fill="url(#pocketBottom)" stroke="#F2A7C1" stroke-width="1" />
+          </svg>
+
+          <!-- Hinged Top Flap -->
+          <div class="envelope-flap">
+            <svg class="w-full h-full" viewBox="0 0 400 165" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="topFlapGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFE6EE" />
+                  <stop offset="100%" stop-color="#F6B9CE" />
+                </linearGradient>
+              </defs>
+              <path d="M 0,0 L 400,0 L 214,152 Q 200,163 186,152 Z" fill="url(#topFlapGrad)" stroke="#F0A3BE" stroke-width="1.2" />
+            </svg>
+          </div>
+
+          <!-- Intricate Inline SVG Flower Bouquet & Wax Seal Ornament -->
+          <div class="envelope-ornament">
+            <svg viewBox="0 0 260 190" class="w-full h-auto drop-shadow-md">
+              <defs>
+                <radialGradient id="waxGrad" cx="35%" cy="35%" r="70%">
+                  <stop offset="0%" stop-color="#E95280" />
+                  <stop offset="65%" stop-color="#C2185B" />
+                  <stop offset="100%" stop-color="#880E4F" />
+                </radialGradient>
+                <radialGradient id="roseMain" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FF80AB" />
+                  <stop offset="60%" stop-color="#EC407A" />
+                  <stop offset="100%" stop-color="#AD1457" />
+                </radialGradient>
+                <radialGradient id="roseBlush" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FFF0F5" />
+                  <stop offset="65%" stop-color="#F8BBD0" />
+                  <stop offset="100%" stop-color="#F06292" />
+                </radialGradient>
+              </defs>
+
+              <!-- Botanical Foliage & Eucalyptus Leaves -->
+              <g fill="#7CB38B" stroke="#558B65" stroke-width="1">
+                <path d="M130,95 C95,62 55,64 36,80 C62,88 94,95 130,95 Z" />
+                <path d="M130,95 C165,62 205,64 224,80 C198,88 166,95 130,95 Z" />
+                <path d="M130,102 C88,92 52,112 42,132 C72,126 102,114 130,102 Z" />
+                <path d="M130,102 C172,92 208,112 218,132 C188,126 158,114 130,102 Z" />
+                <path d="M130,85 C110,45 86,32 72,36 C86,56 108,74 130,85 Z" fill="#95C7A3" />
+                <path d="M130,85 C150,45 174,32 188,36 C174,56 152,74 130,85 Z" fill="#95C7A3" />
+              </g>
+
+              <!-- Delicate Baby's Breath Sprigs -->
+              <g fill="#FFFFFF" stroke="#F8BBD0" stroke-width="1">
+                <circle cx="58" cy="56" r="4.5" />
+                <circle cx="48" cy="68" r="3.8" />
+                <circle cx="202" cy="56" r="4.5" />
+                <circle cx="212" cy="68" r="3.8" />
+                <circle cx="88" cy="136" r="4" />
+                <circle cx="172" cy="136" r="4" />
+              </g>
+
+              <!-- Left Blush Rose -->
+              <g transform="translate(86, 86)">
+                <circle r="21" fill="url(#roseBlush)" />
+                <path d="M-12,-4 C-8,-15 8,-15 12,-4 C15,6 6,14 -3,12 C-11,10 -14,1 -8,-5 C-3,-10 5,-8 6,-2 C7,3 2,6 -2,4" fill="none" stroke="#D81B60" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Right Blush Rose -->
+              <g transform="translate(174, 86)">
+                <circle r="21" fill="url(#roseBlush)" />
+                <path d="M-12,-4 C-8,-15 8,-15 12,-4 C15,6 6,14 -3,12 C-11,10 -14,1 -8,-5 C-3,-10 5,-8 6,-2 C7,3 2,6 -2,4" fill="none" stroke="#D81B60" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Top Center Cherry Blossom -->
+              <g transform="translate(130, 56)">
+                <g fill="#FFD1E1" stroke="#F48FB1" stroke-width="1">
+                  <ellipse cx="0" cy="-12" rx="7" ry="11" />
+                  <ellipse cx="11" cy="-4" rx="7" ry="11" transform="rotate(72 11 -4)" />
+                  <ellipse cx="7" cy="10" rx="7" ry="11" transform="rotate(144 7 10)" />
+                  <ellipse cx="-7" cy="10" rx="7" ry="11" transform="rotate(216 -7 10)" />
+                  <ellipse cx="-11" cy="-4" rx="7" ry="11" transform="rotate(288 -11 -4)" />
+                </g>
+                <circle r="4.5" fill="#C2185B" />
+                <circle r="2" fill="#FFE082" />
+              </g>
+
+              <!-- Lower Side Roses -->
+              <g transform="translate(102, 122)">
+                <circle r="15" fill="url(#roseMain)" />
+                <path d="M-7,-2 C-4,-9 5,-9 7,-2 C9,4 3,9 -2,7 C-6,6 -8,0 -4,-3" fill="none" stroke="#FFF0F5" stroke-width="1.4" stroke-linecap="round" />
+              </g>
+              <g transform="translate(158, 122)">
+                <circle r="15" fill="url(#roseMain)" />
+                <path d="M-7,-2 C-4,-9 5,-9 7,-2 C9,4 3,9 -2,7 C-6,6 -8,0 -4,-3" fill="none" stroke="#FFF0F5" stroke-width="1.4" stroke-linecap="round" />
+              </g>
+
+              <!-- Center Crimson Wax Seal with Heart Monogram -->
+              <g transform="translate(130, 98)">
+                <circle r="25" fill="url(#waxGrad)" stroke="#F8BBD0" stroke-width="1.5" />
+                <circle r="19" fill="none" stroke="#FFCDD2" stroke-width="1" stroke-dasharray="2.5 2" opacity="0.85" />
+                <!-- Heart emblem inside wax seal -->
+                <path d="M0,8 C-10,1 -13,-6 -7,-10 C-3,-12 0,-9 0,-6 C0,-9 3,-12 7,-10 C13,-6 10,1 0,8 Z" fill="#FFE4EC" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Prompt Pill Below Envelope -->
+        <div id="envelope-prompt" class="text-center mt-5 animate-soft-pulse">
+          <button
+            type="button"
+            id="envelope-prompt-btn"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/90 backdrop-blur-md border border-pink-200 shadow-md text-pink-800 font-medium text-sm sm:text-base hover:bg-pink-50 transition-all cursor-pointer"
+          >
+            <span class="text-pink-500">💌</span>
+            <span>Tap to open your letter, Samapti</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           SLIDING EXPANDABLE BIRTHDAY LETTER CARD
+           ========================================================= -->
+      <div id="letter-wrapper" class="letter-reveal-wrapper w-full max-w-2xl mt-6">
+        <article class="letter-paper rounded-3xl p-6 sm:p-10 md:p-12 overflow-hidden">
+
+          <!-- Decorative Corner & Border Inline SVGs (Books, Airplane & Globe, Ice Cream Cone, Floral Corner) -->
+          <!-- Top-Left Corner: Stacked Books & Sparkle -->
+          <div class="absolute top-3.5 left-3.5 sm:top-5 sm:left-5 opacity-85 pointer-events-none" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none">
+              <!-- Bottom Book -->
+              <rect x="10" y="42" width="42" height="9" rx="3" fill="#F48FB1" stroke="#AD1457" stroke-width="1.5" />
+              <line x1="15" y1="45.5" x2="47" y2="45.5" stroke="#FFF0F5" stroke-width="1.5" stroke-linecap="round" />
+              <!-- Middle Book -->
+              <rect x="14" y="32" width="38" height="9" rx="3" fill="#CE93D8" stroke="#6A1B9A" stroke-width="1.5" />
+              <line x1="19" y1="35.5" x2="47" y2="35.5" stroke="#F3E5F5" stroke-width="1.5" stroke-linecap="round" />
+              <!-- Top Tilted Book -->
+              <rect x="12" y="22" width="36" height="9" rx="3" transform="rotate(-4 12 22)" fill="#FFCC80" stroke="#EF6C00" stroke-width="1.5" />
+              <!-- Little Heart Bookmark -->
+              <path d="M44 13 C42 10 38 11 38 14 C38 17 44 20 44 20 C44 20 50 17 50 14 C50 11 46 10 44 13 Z" fill="#EC407A" />
+            </svg>
+          </div>
+
+          <!-- Top-Right Corner: Little Airplane & Pastel Globe -->
+          <div class="absolute top-3.5 right-3.5 sm:top-5 sm:right-5 opacity-85 pointer-events-none" aria-hidden="true">
+            <svg width="54" height="54" viewBox="0 0 64 64" fill="none">
+              <!-- Dashed flight trail -->
+              <path d="M10 46 Q 22 20 46 16" stroke="#F48FB1" stroke-width="1.8" stroke-dasharray="3 3" fill="none" />
+              <!-- Mini Globe -->
+              <circle cx="24" cy="40" r="13" fill="#B3E5FC" stroke="#0288D1" stroke-width="1.5" />
+              <path d="M18 33 C21 35 20 40 17 42 C20 45 24 44 26 47 C29 44 31 39 28 35 Z" fill="#A5D6A7" />
+              <ellipse cx="24" cy="40" rx="6" ry="13" stroke="#0288D1" stroke-width="1" opacity="0.6" />
+              <!-- Paper/Cute Airplane -->
+              <g transform="translate(46, 15) rotate(-18)">
+                <path d="M-8 0 L9 -5 L3 1 L9 6 L-8 2 L-4 1 Z" fill="#FF80AB" stroke="#AD1457" stroke-width="1.3" stroke-linejoin="round" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bottom-Left Corner: Cherry Blossom & Heart Swirl -->
+          <div class="absolute bottom-3.5 left-3.5 sm:bottom-5 sm:left-5 opacity-85 pointer-events-none" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 60 60" fill="none">
+              <g transform="translate(28, 32)">
+                <ellipse cx="0" cy="-11" rx="6" ry="10" fill="#F8BBD0" stroke="#EC407A" stroke-width="1.2" />
+                <ellipse cx="10" cy="-3" rx="6" ry="10" transform="rotate(72 10 -3)" fill="#F8BBD0" stroke="#EC407A" stroke-width="1.2" />
+                <ellipse cx="6" cy="9" rx="6" ry="10" transform="rotate(144 6 9)" fill="#F8BBD0" stroke="#EC407A" stroke-width="1.2" />
+                <ellipse cx="-6" cy="9" rx="6" ry="10" transform="rotate(216 -6 9)" fill="#F8BBD0" stroke="#EC407A" stroke-width="1.2" />
+                <ellipse cx="-10" cy="-3" rx="6" ry="10" transform="rotate(288 -10 -3)" fill="#F8BBD0" stroke="#EC407A" stroke-width="1.2" />
+                <circle r="4" fill="#C2185B" />
+                <circle r="1.8" fill="#FFE082" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Bottom-Right Corner: Pastel Double-Scoop Ice Cream Cone -->
+          <div class="absolute bottom-3.5 right-3.5 sm:bottom-5 sm:right-5 opacity-90 pointer-events-none" aria-hidden="true">
+            <svg width="52" height="56" viewBox="0 0 60 66" fill="none">
+              <!-- Waffle Cone -->
+              <polygon points="21,34 39,34 30,58" fill="#FFCC80" stroke="#D88C3A" stroke-width="1.5" stroke-linejoin="round" />
+              <line x1="25" y1="40" x2="35" y2="40" stroke="#D88C3A" stroke-width="1.1" />
+              <line x1="27" y1="47" x2="33" y2="47" stroke="#D88C3A" stroke-width="1.1" />
+              <!-- Bottom Mint/Vanilla Scoop -->
+              <circle cx="30" cy="29" r="10" fill="#FFF9C4" stroke="#FBC02D" stroke-width="1.3" />
+              <!-- Top Strawberry Scoop -->
+              <circle cx="30" cy="19" r="9.5" fill="#F48FB1" stroke="#C2185B" stroke-width="1.3" />
+              <!-- Cherry on top -->
+              <circle cx="30" cy="8.5" r="3" fill="#D50000" />
+              <path d="M30 6 Q 33 2 36 3" stroke="#388E3C" stroke-width="1.3" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Letter Body Content -->
+          <div class="relative z-10 pt-8 pb-8 sm:pt-6 sm:pb-6 px-2 sm:px-6">
+            <div class="text-center mb-6">
+              <span class="inline-block text-pink-400 text-lg tracking-[0.35em]">✦ ✿ ✦</span>
+              <h2 class="font-script text-3xl sm:text-4xl md:text-5xl text-pink-800 mt-1">
+                Dearest Samapti,
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base md:text-[17px] leading-relaxed text-pink-950/85 font-normal">
+              <p>
+                Happy Birthday to the most wonderful, radiant soul I know! Today the whole world feels a little brighter simply because it is the day you were born.
+              </p>
+
+              <p>
+                Every single day, I find myself endlessly admiring how <span class="font-medium text-pink-800">dedicated, brilliant, and studious</span> you are. Watching you pour your heart into your books and chase your dreams with such quiet grace and determination inspires me more than words could ever express. You turn hard work into pure magic.
+              </p>
+
+              <p>
+                As you step into this new chapter of your life, my biggest wish for you is a sky full of <span class="font-medium text-pink-800">endless adventures to every corner of the world you dream to travel</span>. May your passport be filled with unforgettable journeys, breathtaking sunsets, and new horizons waiting just for you—with me right beside you, cheering you on at every stop.
+              </p>
+
+              <p>
+                Above all, I hope your year ahead is overflowing with laughter, gentle moments, and days as <span class="font-medium text-pink-800">sweet, colorful, and joyful as your favorite ice cream</span>. You deserve every bit of happiness this universe has to offer.
+              </p>
+            </div>
+
+            <!-- Romantic Sign-off -->
+            <div class="mt-8 pt-4 border-t border-pink-200/70 text-right pr-6 sm:pr-10">
+              <p class="font-serif-elegant italic text-sm sm:text-base text-pink-800/80">
+                Forever yours, celebrating you today &amp; always,
+              </p>
+              <p class="font-script text-2xl sm:text-3xl text-pink-700 mt-1">
+                With All My Love ♥
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: INTERACTIVE BIRTHDAY CAKE & CANDLES
+         ========================================================= -->
+    <section
+      id="cake-section"
+      class="cake-section-reveal w-full max-w-xl flex flex-col items-center text-center pt-4"
+    >
+      <!-- Decorative Divider -->
+      <div class="flex items-center gap-3 w-full max-w-xs mb-6 opacity-75">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-pink-300 to-pink-400"></div>
+        <span class="text-pink-500 text-base">❀</span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent via-pink-300 to-pink-400"></div>
+      </div>
+
+      <!-- Celebratory Popping Banner (Revealed when candles are blown out) -->
+      <div
+        id="celebration-banner"
+        class="celebration-banner mb-5 px-5 py-3.5 rounded-3xl bg-white/85 backdrop-blur-md border border-pink-200 shadow-lg"
+        role="status"
+        aria-live="polite"
+      >
+        <p class="text-xs sm:text-sm uppercase tracking-widest text-pink-600 font-semibold mb-0.5">
+          🎉 Make Your Wish Come True 🎉
+        </p>
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-pink-700 banner-shimmer leading-tight">
+          Happy Birthday, Samapti!
+        </h2>
+      </div>
+
+      <!-- Prompt Hint Above Cake -->
+      <div id="cake-hint" class="mb-3 animate-soft-pulse">
+        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-pink-200 shadow-sm text-xs sm:text-sm font-medium text-pink-800">
+          <span>✨</span>
+          <span id="cake-hint-text">Make a wish and tap the candles!</span>
+          <span>🕯️</span>
+        </span>
+      </div>
+
+      <!-- Interactive Pastel Tiered Birthday Cake SVG -->
+      <div
+        id="cake-trigger"
+        role="button"
+        tabindex="0"
+        aria-label="Birthday cake with lit candles. Tap to blow out candles and play birthday song."
+        class="cake-interactive-zone w-full max-w-[340px] sm:max-w-[390px] mx-auto px-2"
+      >
+        <svg id="birthday-cake-svg" viewBox="0 0 360 320" class="w-full h-auto drop-shadow-xl">
+          <defs>
+            <!-- Soft radial glow behind flames -->
+            <radialGradient id="flameHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE082" stop-opacity="0.75" />
+              <stop offset="60%" stop-color="#FFAB91" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="#FFAB91" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="flameCore" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDE7" />
+              <stop offset="45%" stop-color="#FFD54F" />
+              <stop offset="100%" stop-color="#FF6F00" />
+            </linearGradient>
+            <linearGradient id="tierTopGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FCE4EC" />
+              <stop offset="100%" stop-color="#F8BBD0" />
+            </linearGradient>
+            <linearGradient id="tierBottomGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F8BBD0" />
+              <stop offset="100%" stop-color="#F48FB1" />
+            </linearGradient>
+            <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#F3E5F5" />
+              <stop offset="50%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#FCE4EC" />
+            </linearGradient>
+          </defs>
+
+          <!-- Cake Stand / Scalloped Porcelain Plate -->
+          <ellipse cx="180" cy="286" rx="154" ry="18" fill="#E1BEE7" opacity="0.45" />
+          <path d="M 145,282 L 215,282 L 226,304 L 134,304 Z" fill="#F8BBD0" stroke="#F06292" stroke-width="1.5" />
+          <ellipse cx="180" cy="304" rx="58" ry="8" fill="#F48FB1" />
+          <ellipse cx="180" cy="278" rx="152" ry="16" fill="url(#plateGrad)" stroke="#F48FB1" stroke-width="1.8" />
+
+          <!-- Bottom Cake Tier -->
+          <rect x="64" y="196" width="232" height="82" rx="16" fill="url(#tierBottomGrad)" stroke="#EC407A" stroke-width="1.5" />
+          <!-- Pastel Ribbon Band on Bottom Tier -->
+          <rect x="64" y="252" width="232" height="12" fill="#FFF0F5" opacity="0.75" />
+          <!-- Frosting Drips on Bottom Tier -->
+          <path d="M 64,204 Q 64,194 78,194 L 282,194 Q 296,194 296,204 L 296,216 Q 288,228 280,216 Q 272,206 264,222 Q 256,236 248,220 Q 240,206 232,218 Q 224,230 216,216 Q 208,205 200,224 Q 192,238 184,220 Q 176,205 168,218 Q 160,232 152,217 Q 144,205 136,222 Q 128,236 120,219 Q 112,205 104,218 Q 96,230 88,216 Q 80,205 72,218 Q 66,224 64,214 Z" fill="#FFFFFF" />
+
+          <!-- Decorative Strawberries & Cream Swirls on Bottom Rim -->
+          <g>
+            <circle cx="84" cy="193" r="8" fill="#FFF8E1" stroke="#F8BBD0" stroke-width="1.2" />
+            <circle cx="276" cy="193" r="8" fill="#FFF8E1" stroke="#F8BBD0" stroke-width="1.2" />
+            <!-- Cute Strawberry Left -->
+            <path d="M 96,194 C 92,185 104,185 100,194 Z" fill="#E91E63" />
+            <!-- Cute Strawberry Right -->
+            <path d="M 260,194 C 256,185 268,185 264,194 Z" fill="#E91E63" />
+          </g>
+
+          <!-- Top Cake Tier -->
+          <rect x="102" y="124" width="156" height="72" rx="14" fill="url(#tierTopGrad)" stroke="#F06292" stroke-width="1.5" />
+          <!-- Frosting Drips on Top Tier -->
+          <path d="M 102,132 Q 102,122 114,122 L 246,122 Q 258,122 258,132 L 258,142 Q 251,154 244,142 Q 237,132 230,147 Q 223,160 216,144 Q 209,132 202,145 Q 195,156 188,143 Q 181,132 174,148 Q 167,160 160,144 Q 153,132 146,146 Q 139,157 132,143 Q 125,132 118,146 Q 110,155 102,141 Z" fill="#FFFFFF" />
+
+          <!-- Colorful Pastel Sprinkles across Cake -->
+          <g stroke-width="2.6" stroke-linecap="round">
+            <line x1="126" y1="166" x2="132" y2="170" stroke="#EC407A" />
+            <line x1="154" y1="176" x2="160" y2="172" stroke="#AB47BC" />
+            <line x1="184" y1="168" x2="190" y2="173" stroke="#29B6F6" />
+            <line x1="214" y1="176" x2="220" y2="171" stroke="#FFA726" />
+            <line x1="234" y1="164" x2="239" y2="169" stroke="#66BB6A" />
+
+            <line x1="92" y1="236" x2="99" y2="240" stroke="#AB47BC" />
+            <line x1="130" y1="242" x2="137" y2="238" stroke="#29B6F6" />
+            <line x1="176" y1="238" x2="183" y2="243" stroke="#FFF176" />
+            <line x1="220" y1="241" x2="227" y2="236" stroke="#66BB6A" />
+            <line x1="262" y1="235" x2="268" y2="240" stroke="#AD1457" />
+          </g>
+
+          <!-- Heart Centerpiece Emblem on Top Tier -->
+          <path d="M 180,183 C 169,175 166,167 172,163 C 176,161 180,164 180,167 C 180,164 184,161 188,163 C 194,167 191,175 180,183 Z" fill="#EC407A" />
+
+          <!-- =================================================
+               4 PASTEL CANDLES WITH FLICKERING FLAMES & SMOKE
+               ================================================= -->
+          <g id="candles-container">
+            <!-- Candle 1 (Left-Outer, x=132) -->
+            <g transform="translate(132, 74)">
+              <rect x="-5" y="0" width="10" height="48" rx="3" fill="#FFF9C4" stroke="#FBC02D" stroke-width="1.2" />
+              <path d="M -5,10 L 5,16 M -5,24 L 5,30 M -5,38 L 5,44" stroke="#F48FB1" stroke-width="2" />
+              <line x1="0" y1="0" x2="0" y2="-6" stroke="#5D4037" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Flame -->
+              <g class="candle-flame-group" transform="translate(0, -7)">
+                <circle cx="0" cy="-8" r="16" fill="url(#flameHalo)" />
+                <path d="M 0,-20 C 7,-11 7,-2 0,0 C -7,-2 -7,-11 0,-20 Z" fill="url(#flameCore)" />
+                <ellipse cx="0" cy="-6" rx="2.4" ry="5" fill="#FFFFFF" />
+              </g>
+              <!-- Smoke Puffs -->
+              <path class="smoke-puff" d="M 0,-8 Q -6,-18 2,-28 Q 8,-36 -2,-46" fill="none" stroke="#B0BEC5" stroke-width="2.4" stroke-linecap="round" />
+              <circle class="smoke-puff smoke-puff-2" cx="0" cy="-12" r="4" fill="#CFD8DC" />
+            </g>
+
+            <!-- Candle 2 (Left-Inner, x=164) -->
+            <g transform="translate(164, 68)">
+              <rect x="-5" y="0" width="10" height="54" rx="3" fill="#E1BEE7" stroke="#BA68C8" stroke-width="1.2" />
+              <path d="M -5,10 L 5,16 M -5,24 L 5,30 M -5,38 L 5,44" stroke="#FFFFFF" stroke-width="2" />
+              <line x1="0" y1="0" x2="0" y2="-6" stroke="#5D4037" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Flame -->
+              <g class="candle-flame-group" transform="translate(0, -7)">
+                <circle cx="0" cy="-8" r="16" fill="url(#flameHalo)" />
+                <path d="M 0,-21 C 7,-11 7,-2 0,0 C -7,-2 -7,-11 0,-21 Z" fill="url(#flameCore)" />
+                <ellipse cx="0" cy="-6" rx="2.4" ry="5" fill="#FFFFFF" />
+              </g>
+              <!-- Smoke Puffs -->
+              <path class="smoke-puff" d="M 0,-8 Q 7,-19 -1,-29 Q -7,-38 3,-48" fill="none" stroke="#B0BEC5" stroke-width="2.4" stroke-linecap="round" />
+              <circle class="smoke-puff smoke-puff-2" cx="0" cy="-12" r="4.5" fill="#CFD8DC" />
+            </g>
+
+            <!-- Candle 3 (Right-Inner, x=196) -->
+            <g transform="translate(196, 68)">
+              <rect x="-5" y="0" width="10" height="54" rx="3" fill="#B3E5FC" stroke="#4FC3F7" stroke-width="1.2" />
+              <path d="M -5,10 L 5,16 M -5,24 L 5,30 M -5,38 L 5,44" stroke="#FFFFFF" stroke-width="2" />
+              <line x1="0" y1="0" x2="0" y2="-6" stroke="#5D4037" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Flame -->
+              <g class="candle-flame-group" transform="translate(0, -7)">
+                <circle cx="0" cy="-8" r="16" fill="url(#flameHalo)" />
+                <path d="M 0,-21 C 7,-11 7,-2 0,0 C -7,-2 -7,-11 0,-21 Z" fill="url(#flameCore)" />
+                <ellipse cx="0" cy="-6" rx="2.4" ry="5" fill="#FFFFFF" />
+              </g>
+              <!-- Smoke Puffs -->
+              <path class="smoke-puff" d="M 0,-8 Q -6,-19 2,-30 Q 8,-38 -2,-48" fill="none" stroke="#B0BEC5" stroke-width="2.4" stroke-linecap="round" />
+              <circle class="smoke-puff smoke-puff-2" cx="0" cy="-12" r="4.5" fill="#CFD8DC" />
+            </g>
+
+            <!-- Candle 4 (Right-Outer, x=228) -->
+            <g transform="translate(228, 74)">
+              <rect x="-5" y="0" width="10" height="48" rx="3" fill="#FFCCBC" stroke="#FF8A65" stroke-width="1.2" />
+              <path d="M -5,10 L 5,16 M -5,24 L 5,30 M -5,38 L 5,44" stroke="#FFF0F5" stroke-width="2" />
+              <line x1="0" y1="0" x2="0" y2="-6" stroke="#5D4037" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Flame -->
+              <g class="candle-flame-group" transform="translate(0, -7)">
+                <circle cx="0" cy="-8" r="16" fill="url(#flameHalo)" />
+                <path d="M 0,-20 C 7,-11 7,-2 0,0 C -7,-2 -7,-11 0,-20 Z" fill="url(#flameCore)" />
+                <ellipse cx="0" cy="-6" rx="2.4" ry="5" fill="#FFFFFF" />
+              </g>
+              <!-- Smoke Puffs -->
+              <path class="smoke-puff" d="M 0,-8 Q 6,-18 -2,-28 Q -8,-36 2,-46" fill="none" stroke="#B0BEC5" stroke-width="2.4" stroke-linecap="round" />
+              <circle class="smoke-puff smoke-puff-2" cx="0" cy="-12" r="4" fill="#CFD8DC" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Subtle Relight Candles Option (Appears after candles are blown out) -->
+      <div id="relight-wrapper" class="mt-4 opacity-0 pointer-events-none transition-opacity duration-500">
+        <button
+          id="btn-relight-candles"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/80 hover:bg-white border border-pink-200 text-xs sm:text-sm font-medium text-pink-700 shadow-sm active:scale-95 transition-all cursor-pointer"
+        >
+          <span>🔥</span>
+          <span>Relight Candles for Another Wish</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Romantic Footer -->
+  <footer class="relative z-10 text-center pb-8 px-4 text-xs text-pink-800/60">
+    Crafted with love for Samapti's Birthday ✿
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT: AMBIENT FLOWERS, INTERACTIONS, WEB AUDIO & CONFETTI
+       ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. AMBIENT FLOATING CHERRY BLOSSOMS, ROSES & PETALS
+         --------------------------------------------------------- */
+      const floralLayer = document.getElementById('floral-ambient-layer');
+
+      const floralSVGs = [
+        // Cherry Blossom SVG
+        `<svg viewBox="0 0 40 40" width="100%" height="100%">
+          <g transform="translate(20,20)">
+            <ellipse cx="0" cy="-9" rx="5" ry="8.5" fill="#FFD1E1" />
+            <ellipse cx="8.5" cy="-2.8" rx="5" ry="8.5" transform="rotate(72 8.5 -2.8)" fill="#FFC1D6" />
+            <ellipse cx="5.3" cy="7.3" rx="5" ry="8.5" transform="rotate(144 5.3 7.3)" fill="#FFD1E1" />
+            <ellipse cx="-5.3" cy="7.3" rx="5" ry="8.5" transform="rotate(216 -5.3 7.3)" fill="#FFC1D6" />
+            <ellipse cx="-8.5" cy="-2.8" rx="5" ry="8.5" transform="rotate(288 -8.5 -2.8)" fill="#FFD1E1" />
+            <circle r="3.2" fill="#EC407A" />
+            <circle r="1.4" fill="#FFE082" />
+          </g>
+        </svg>`,
+        // Soft Rose Blossom SVG
+        `<svg viewBox="0 0 40 40" width="100%" height="100%">
+          <circle cx="20" cy="20" r="13" fill="#F8BBD0" />
+          <circle cx="20" cy="20" r="9.5" fill="#F48FB1" />
+          <path d="M14,18 C16,12 24,12 26,18 C28,24 22,28 17,26 C13,24 12,19 16,16 C19,14 23,15 23,19" fill="none" stroke="#C2185B" stroke-width="1.6" stroke-linecap="round" />
+        </svg>`,
+        // Single Falling Rose/Sakura Petal SVG
+        `<svg viewBox="0 0 30 30" width="100%" height="100%">
+          <path d="M15,3 C23,9 25,20 15,27 C5,20 7,9 15,3 Z" fill="#F8BBD0" opacity="0.9" />
+          <path d="M15,5 C19,11 20,19 15,25" fill="none" stroke="#F48FB1" stroke-width="1" />
+        </svg>`
+      ];
+
+      function initAmbientFlowers() {
+        const isMobile = window.innerWidth < 640;
+        const count = isMobile ? 16 : 26;
+
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          el.className = 'floating-blossom';
+
+          const size = Math.floor(Math.random() * 18) + (isMobile ? 16 : 20);
+          const leftPercent = Math.random() * 100;
+          const duration = (Math.random() * 12 + 13).toFixed(2);
+          const delay = -(Math.random() * 22).toFixed(2);
+          const swayX = ((Math.random() - 0.5) * 110).toFixed(0) + 'px';
+
+          el.style.width = `${size}px`;
+          el.style.height = `${size}px`;
+          el.style.left = `${leftPercent}%`;
+          el.style.animationDuration = `${duration}s`;
+          el.style.animationDelay = `${delay}s`;
+          el.style.setProperty('--sway-x', swayX);
+          el.innerHTML = floralSVGs[i % floralSVGs.length];
+
+          floralLayer.appendChild(el);
+        }
+      }
+
+      /* ---------------------------------------------------------
+         2. WEB AUDIO API: WARM MUSIC-BOX / ELECTRIC PIANO SYNTH
+         --------------------------------------------------------- */
+      class BirthdayMusicBox {
+        constructor() {
+          this.ctx = null;
+          this.masterGain = null;
+          this.isMuted = false;
+          this.isPlaying = false;
+          this.scheduledNodes = [];
+          this.endTimer = null;
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : 0.42, this.ctx.currentTime);
+            this.masterGain.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          return true;
+        }
+
+        setMuted(muted) {
+          this.isMuted = muted;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setTargetAtTime(this.isMuted ? 0 : 0.42, this.ctx.currentTime, 0.04);
+          }
+        }
+
+        stop() {
+          if (this.endTimer) {
+            clearTimeout(this.endTimer);
+            this.endTimer = null;
+          }
+          this.scheduledNodes.forEach((node) => {
+            try {
+              node.stop();
+              node.disconnect();
+            } catch (_) {
+              // Ignore already-stopped oscillators
+            }
+          });
+          this.scheduledNodes = [];
+          this.isPlaying = false;
+        }
+
+        // Play a single warm music-box / soft electric piano note with bell overtone & gentle echo
+        playNote(freq, startTime, duration, velocity = 0.35) {
+          if (!this.ctx || !this.masterGain) return;
+
+          // Fundamental warm sine wave
+          const osc1 = this.ctx.createOscillator();
+          osc1.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, startTime);
+
+          // Soft triangle harmonic (octave above) for music-box sparkle
+          const osc2 = this.ctx.createOscillator();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+          // Delicate 3rd harmonic chime
+          const osc3 = this.ctx.createOscillator();
+          osc3.type = 'sine';
+          osc3.frequency.setValueAtTime(freq * 3, startTime);
+
+          const noteGain = this.ctx.createGain();
+          const harm2Gain = this.ctx.createGain();
+          const harm3Gain = this.ctx.createGain();
+
+          harm2Gain.gain.setValueAtTime(0.16, startTime);
+          harm3Gain.gain.setValueAtTime(0.04, startTime);
+
+          // Envelope: soft bell-like attack, smooth natural piano decay
+          noteGain.gain.setValueAtTime(0.0001, startTime);
+          noteGain.gain.linearRampToValueAtTime(velocity, startTime + 0.025);
+          noteGain.gain.exponentialRampToValueAtTime(velocity * 0.45, startTime + duration * 0.45);
+          noteGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.65);
+
+          osc1.connect(noteGain);
+          osc2.connect(harm2Gain);
+          harm2Gain.connect(noteGain);
+          osc3.connect(harm3Gain);
+          harm3Gain.connect(noteGain);
+
+          noteGain.connect(this.masterGain);
+
+          // Subtle ambient delay echo for dreamy feel
+          const delay = this.ctx.createDelay();
+          delay.delayTime.setValueAtTime(0.24, startTime);
+          const delayGain = this.ctx.createGain();
+          delayGain.gain.setValueAtTime(0.18, startTime);
+          noteGain.connect(delay);
+          delay.connect(delayGain);
+          delayGain.connect(this.masterGain);
+
+          const stopTime = startTime + duration + 0.7;
+          osc1.start(startTime);
+          osc2.start(startTime);
+          osc3.start(startTime);
+          osc1.stop(stopTime);
+          osc2.stop(stopTime);
+          osc3.stop(stopTime);
+
+          this.scheduledNodes.push(osc1, osc2, osc3);
+        }
+
+        playHappyBirthday(onComplete) {
+          if (!this.ensureContext()) return;
+          this.stop();
+          this.isPlaying = true;
+
+          // Frequencies in F Major (warm, sweet register: C4 to F5)
+          const N = {
+            C4: 261.63,
+            D4: 293.66,
+            E4: 329.63,
+            F4: 349.23,
+            G4: 392.00,
+            A4: 440.00,
+            Bb4: 466.16,
+            C5: 523.25,
+            D5: 587.33,
+            E5: 659.25,
+            F5: 698.46,
+            // Warm bass accompaniment notes
+            F3: 174.61,
+            C3: 130.81,
+            Bb3: 233.08,
+            A3: 220.00
+          };
+
+          const beat = 0.44; // Gentle, romantic waltz tempo (~136 BPM eighth/quarter feel)
+
+          // Melody + gentle left-hand accompaniment notes
+          const score = [
+            // "Hap-py Birth-day to you"
+            { f: N.C4, b: 0.0, d: 0.75, v: 0.34 },
+            { f: N.C4, b: 0.75, d: 0.25, v: 0.30 },
+            { f: N.D4, b: 1.0, d: 1.0, v: 0.38, bass: N.F3 },
+            { f: N.C4, b: 2.0, d: 1.0, v: 0.36, bass: N.A3 },
+            { f: N.F4, b: 3.0, d: 1.0, v: 0.40, bass: N.C4 },
+            { f: N.E4, b: 4.0, d: 2.0, v: 0.38, bass: N.C3 },
+
+            // "Hap-py Birth-day to you"
+            { f: N.C4, b: 6.0, d: 0.75, v: 0.34 },
+            { f: N.C4, b: 6.75, d: 0.25, v: 0.30 },
+            { f: N.D4, b: 7.0, d: 1.0, v: 0.38, bass: N.C3 },
+            { f: N.C4, b: 8.0, d: 1.0, v: 0.36, bass: N.G4 },
+            { f: N.G4, b: 9.0, d: 1.0, v: 0.42, bass: N.Bb4 },
+            { f: N.F4, b: 10.0, d: 2.0, v: 0.40, bass: N.F3 },
+
+            // "Hap-py Birth-day dear Sa-map-ti"
+            { f: N.C4, b: 12.0, d: 0.75, v: 0.35 },
+            { f: N.C4, b: 12.75, d: 0.25, v: 0.32 },
+            { f: N.C5, b: 13.0, d: 1.0, v: 0.45, bass: N.F3 },
+            { f: N.A4, b: 14.0, d: 1.0, v: 0.40, bass: N.A3 },
+            { f: N.F4, b: 15.0, d: 1.0, v: 0.38, bass: N.C4 },
+            { f: N.E4, b: 16.0, d: 1.0, v: 0.36, bass: N.Bb3 },
+            { f: N.D4, b: 17.0, d: 2.0, v: 0.38, bass: N.Bb3 },
+
+            // "Hap-py Birth-day to you!"
+            { f: N.Bb4, b: 19.0, d: 0.75, v: 0.40 },
+            { f: N.Bb4, b: 19.75, d: 0.25, v: 0.36 },
+            { f: N.A4, b: 20.0, d: 1.0, v: 0.42, bass: N.F3 },
+            { f: N.F4, b: 21.0, d: 1.0, v: 0.40, bass: N.C4 },
+            { f: N.G4, b: 22.0, d: 1.0, v: 0.42, bass: N.C3 },
+            { f: N.F4, b: 23.0, d: 2.6, v: 0.46, bass: N.F3 }
+          ];
+
+          const now = this.ctx.currentTime + 0.08;
+          let maxEnd = 0;
+
+          score.forEach((note) => {
+            const t = now + note.b * beat;
+            const dur = note.d * beat;
+            this.playNote(note.f, t, dur, note.v);
+            if (note.bass) {
+              this.playNote(note.bass, t, dur * 1.4, 0.16);
+            }
+            if (t + dur > maxEnd) maxEnd = t + dur;
+          });
+
+          // Final shimmering arpeggio chord (F Major 9)
+          const chordStart = now + 23.15 * beat;
+          [N.A4, N.C5, N.F5].forEach((freq, idx) => {
+            this.playNote(freq, chordStart + idx * 0.09, 1.8, 0.22);
+          });
+
+          const totalMs = (maxEnd - now + 1.2) * 1000;
+          this.endTimer = setTimeout(() => {
+            this.isPlaying = false;
+            if (typeof onComplete === 'function') onComplete();
+          }, totalMs);
+        }
+      }
+
+      const musicBox = new BirthdayMusicBox();
+
+      /* ---------------------------------------------------------
+         3. CONFETTI & FLOWER PETAL EXPLOSION ENGINE (CANVAS)
+         --------------------------------------------------------- */
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let animationFrameId = null;
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * dpr;
+        canvas.height = window.innerHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const palette = [
+        '#EC407A', '#F48FB1', '#FFD54F', '#CE93D8',
+        '#FF8A65', '#4FC3F7', '#FFF176', '#F06292', '#FFFFFF'
+      ];
+
+      function launchCelebrationBurst() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const originX = w * 0.5;
+        const originY = Math.min(h * 0.58, 520);
+
+        const burstCount = w < 640 ? 110 : 175;
+
+        for (let i = 0; i < burstCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 11 + 4;
+          const isPetal = i % 3 === 0;
+          const isHeart = i % 7 === 0;
+
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 60,
+            y: originY + (Math.random() - 0.5) * 40,
+            vx: Math.cos(angle) * speed * (0.8 + Math.random() * 0.5),
+            vy: Math.sin(angle) * speed - (Math.random() * 5.5 + 3.5),
+            size: Math.random() * 7 + 5,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            rotation: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 12,
+            gravity: 0.16 + Math.random() * 0.08,
+            drag: 0.982,
+            wobble: Math.random() * Math.PI * 2,
+            wobbleSpeed: 0.06 + Math.random() * 0.06,
+            shape: isHeart ? 'heart' : isPetal ? 'petal' : 'confetti',
+            alpha: 1
+          });
+        }
+
+        if (!animationFrameId) {
+          renderParticles();
+        }
+      }
+
+      function drawHeart(ctx, size) {
+        const s = size * 0.55;
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.6);
+        ctx.bezierCurveTo(-s * 1.4, -s * 0.4, -s * 0.7, -s * 1.4, 0, -s * 0.5);
+        ctx.bezierCurveTo(s * 0.7, -s * 1.4, s * 1.4, -s * 0.4, 0, s * 0.6);
+        ctx.fill();
+      }
+
+      function drawPetal(ctx, size) {
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.7);
+        ctx.quadraticCurveTo(size * 0.75, 0, 0, size * 0.7);
+        ctx.quadraticCurveTo(-size * 0.75, 0, 0, -size * 0.7);
+        ctx.fill();
+      }
+
+      function renderParticles() {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.wobble += p.wobbleSpeed;
+          p.x += p.vx + Math.sin(p.wobble) * 1.1;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+
+          if (p.y > window.innerHeight - 60) {
+            p.alpha -= 0.025;
+          }
+
+          if (p.alpha <= 0 || p.y > window.innerHeight + 40) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'heart') {
+            drawHeart(ctx, p.size);
+          } else if (p.shape === 'petal') {
+            drawPetal(ctx, p.size);
+          } else {
+            ctx.fillRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.6);
+          }
+          ctx.restore();
+        }
+
+        if (particles.length > 0) {
+          animationFrameId = requestAnimationFrame(renderParticles);
+        } else {
+          animationFrameId = null;
+        }
+      }
+
+      /* ---------------------------------------------------------
+         4. ENVELOPE & CAKE INTERACTION CONTROLLERS
+         --------------------------------------------------------- */
+      const envelopeTrigger = document.getElementById('envelope-trigger');
+      const envelopePrompt = document.getElementById('envelope-prompt');
+      const letterWrapper = document.getElementById('letter-wrapper');
+
+      const cakeTrigger = document.getElementById('cake-trigger');
+      const candlesContainer = document.getElementById('candles-container');
+      const celebrationBanner = document.getElementById('celebration-banner');
+      const cakeHint = document.getElementById('cake-hint');
+      const cakeHintText = document.getElementById('cake-hint-text');
+      const relightWrapper = document.getElementById('relight-wrapper');
+      const btnRelightCandles = document.getElementById('btn-relight-candles');
+
+      const btnToggleMute = document.getElementById('btn-toggle-mute');
+      const iconSoundOn = document.getElementById('icon-sound-on');
+      const iconSoundOff = document.getElementById('icon-sound-off');
+      const btnReplayMusic = document.getElementById('btn-replay-music');
+
+      let isEnvelopeOpen = false;
+      let areCandlesBlown = false;
+
+      function openEnvelope() {
+        if (isEnvelopeOpen) return;
+        isEnvelopeOpen = true;
+
+        envelopeTrigger.classList.add('is-open');
+        envelopeTrigger.setAttribute('aria-expanded', 'true');
+        envelopeTrigger.style.cursor = 'default';
+
+        // Fade out prompt smoothly
+        envelopePrompt.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        envelopePrompt.style.opacity = '0';
+        envelopePrompt.style.transform = 'translateY(-6px)';
+        setTimeout(() => {
+          envelopePrompt.style.display = 'none';
+        }, 400);
+
+        // Slide out and expand the birthday letter card
+        letterWrapper.classList.add('is-visible');
+
+        // Gentle scroll so the top of the letter is comfortably framed
+        setTimeout(() => {
+          letterWrapper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 450);
+      }
+
+      envelopeTrigger.addEventListener('click', openEnvelope);
+      envelopePrompt.addEventListener('click', openEnvelope);
+      envelopeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      function blowOutCandles() {
+        if (areCandlesBlown) {
+          // If already blown out, tapping the cake triggers another celebratory burst & replay
+          launchCelebrationBurst();
+          if (!musicBox.isPlaying) {
+            musicBox.playHappyBirthday();
+          }
+          return;
+        }
+
+        areCandlesBlown = true;
+
+        // 1. Extinguish flames & trigger rising smoke puffs
+        candlesContainer.classList.add('candle-blown');
+
+        // 2. Pop in celebratory "Happy Birthday, Samapti!" banner
+        celebrationBanner.classList.add('is-shown');
+        cakeHintText.textContent = 'Yay! Happy Birthday, Samapti! 🎂✨';
+        cakeHint.classList.remove('animate-soft-pulse');
+
+        // Reveal relight button and replay song button
+        relightWrapper.classList.remove('opacity-0', 'pointer-events-none');
+        btnReplayMusic.classList.remove('hidden');
+        btnReplayMusic.classList.add('inline-flex');
+
+        // 3. Launch colorful confetti & flower petal explosion
+        launchCelebrationBurst();
+        setTimeout(launchCelebrationBurst, 420);
+
+        // 4. Play synthesized instrumental "Happy Birthday" melody
+        musicBox.playHappyBirthday();
+      }
+
+      function relightCandles() {
+        areCandlesBlown = false;
+        candlesContainer.classList.remove('candle-blown');
+        celebrationBanner.classList.remove('is-shown');
+        cakeHintText.textContent = 'Make another wish and tap the candles!';
+        cakeHint.classList.add('animate-soft-pulse');
+        relightWrapper.classList.add('opacity-0', 'pointer-events-none');
+      }
+
+      cakeTrigger.addEventListener('click', blowOutCandles);
+      cakeTrigger.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          blowOutCandles();
+        }
+      });
+
+      btnRelightCandles.addEventListener('click', relightCandles);
+
+      // Mute / Unmute Toggle
+      btnToggleMute.addEventListener('click', () => {
+        const nextMuted = !musicBox.isMuted;
+        musicBox.setMuted(nextMuted);
+        if (nextMuted) {
+          iconSoundOn.classList.add('hidden');
+          iconSoundOff.classList.remove('hidden');
+        } else {
+          iconSoundOff.classList.add('hidden');
+          iconSoundOn.classList.remove('hidden');
+        }
+      });
+
+      // Replay Song Button
+      btnReplayMusic.addEventListener('click', () => {
+        if (musicBox.isMuted) {
+          musicBox.setMuted(false);
+          iconSoundOff.classList.add('hidden');
+          iconSoundOn.classList.remove('hidden');
+        }
+        musicBox.playHappyBirthday();
+        launchCelebrationBurst();
+      });
+
+      // Initialize ambient floating flowers on DOM ready
+      initAmbientFlowers();
+    })();
+  </script>
+</body>
+</html>
